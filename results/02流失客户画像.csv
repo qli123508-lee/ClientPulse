@@ -1,0 +1,65 @@
+account_id,churn_event_id,流失日期,注册日期,注册至流失天数,客户生命周期阶段,流失时订阅状态,套餐等级,付费频率,行业,流失原因码,流失反馈文本,退款状态,退款金额_USD
+A-32728c,C-a77075,2023-01-25,2023-01-03,22,磨合期,流失前无订阅记录,Pro,无流失前订阅,DevTools,pricing,"switched to competitor",无退款,0
+A-271f46,C-049f10,2023-03-04,2023-02-09,23,磨合期,流失前无订阅记录,Pro,无流失前订阅,DevTools,support,,无退款,0
+A-158f4e,C-a72f7f,2023-03-05,2023-03-03,2,磨合期,流失前无订阅记录,Enterprise,无流失前订阅,FinTech,budget,"switched to competitor",无退款,0
+A-39b19f,C-4dc992,2023-03-11,2023-02-03,36,磨合期,流失前存在非试用订阅记录,Enterprise,annual,FinTech,unknown,,无退款,0
+A-7f4db3,C-ced436,2023-03-21,2023-03-05,16,磨合期,流失前存在非试用订阅记录,Pro,monthly,FinTech,support,"missing features",无退款,0
+A-f19409,C-2f95dd,2023-03-26,2023-03-16,10,磨合期,流失前无订阅记录,Basic,无流失前订阅,DevTools,competitor,"switched to competitor",无退款,0
+A-c7ffc2,C-0c829f,2023-04-15,2023-01-27,78,磨合期,流失前无订阅记录,Pro,无流失前订阅,Cybersecurity,budget,"too expensive",无退款,0
+A-e5d6ab,C-1e4b49,2023-04-24,2023-04-15,9,磨合期,流失前无订阅记录,Pro,无流失前订阅,EdTech,features,"switched to competitor",无退款,0
+A-f44180,C-992f28,2023-04-29,2023-02-13,75,磨合期,流失前存在非试用订阅记录,Pro,annual,Cybersecurity,competitor,"too expensive",有退款,38.15
+A-f17767,C-05224a,2023-05-03,2023-01-30,93,成长期,流失前存在非试用订阅记录,Enterprise,annual,DevTools,pricing,,无退款,0
+A-ed510f,C-75e17f,2023-05-05,2023-01-17,108,成长期,流失前存在非试用订阅记录,Basic,monthly,Cybersecurity,budget,"too expensive",无退款,0
+A-e888d1,C-07f6e3,2023-06-06,2023-03-28,70,磨合期,流失前存在非试用订阅记录,Pro,annual,Cybersecurity,budget,"too expensive",无退款,0
+A-3793ee,C-ae15f4,2023-06-16,2023-03-21,87,磨合期,流失前无订阅记录,Enterprise,无流失前订阅,Cybersecurity,unknown,,无退款,0
+A-ee42db,C-466a70,2023-06-23,2023-04-25,59,磨合期,流失前存在非试用订阅记录,Enterprise,monthly,EdTech,pricing,"too expensive",无退款,0
+A-e43bf7,C-2d03fc,2023-06-24,2023-03-24,92,成长期,流失前存在非试用订阅记录,Pro,monthly,Cybersecurity,pricing,"missing features",无退款,0
+A-484819,C-5899b9,2023-06-29,2023-02-21,128,成长期,流失前存在非试用订阅记录,Pro,monthly,HealthTech,support,,无退款,0
+A-8145a0,C-ad7ea3,2023-07-12,2023-04-25,78,磨合期,流失前无订阅记录,Basic,无流失前订阅,Cybersecurity,features,"missing features",无退款,0
+A-ad3abd,C-2f61e8,2023-07-12,2023-03-03,131,成长期,流失前存在非试用订阅记录,Pro,annual,FinTech,competitor,,无退款,0
+A-1b707d,C-488b42,2023-07-21,2023-07-14,7,磨合期,流失前无订阅记录,Enterprise,无流失前订阅,Cybersecurity,competitor,"missing features",无退款,0
+A-b9f5b1,C-875dc5,2023-07-21,2023-01-24,178,成长期,流失前仅存在试用记录,Pro,monthly,Cybersecurity,features,"switched to competitor",无退款,0
+A-5a184f,C-449318,2023-07-23,2023-06-19,34,磨合期,流失前无订阅记录,Enterprise,无流失前订阅,DevTools,features,"too expensive",无退款,0
+A-eafc6e,C-bc6f48,2023-07-31,2023-07-06,25,磨合期,流失前无订阅记录,Pro,无流失前订阅,DevTools,pricing,,无退款,0
+A-2ebb4b,C-da7b0d,2023-08-04,2023-05-15,81,磨合期,流失前存在非试用订阅记录,Basic,annual,HealthTech,pricing,"missing features",无退款,0
+A-2bc93d,C-d3449f,2023-08-10,2023-03-14,149,成长期,流失前存在非试用订阅记录,Basic,monthly,HealthTech,pricing,"missing features",无退款,0
+A-425e76,C-901c1a,2023-08-10,2023-05-17,85,磨合期,流失前存在非试用订阅记录,Enterprise,annual,DevTools,competitor,"too expensive",无退款,0
+A-32fb14,C-f72425,2023-08-19,2023-03-07,165,成长期,流失前仅存在试用记录,Enterprise,annual,DevTools,budget,"switched to competitor",无退款,0
+A-9289f6,C-3b6b00,2023-08-24,2023-05-31,85,磨合期,流失前存在非试用订阅记录,Enterprise,annual,EdTech,support,"too expensive",有退款,17.93
+A-b7724f,C-db2e8d,2023-08-25,2023-03-28,150,成长期,流失前存在非试用订阅记录,Basic,monthly,HealthTech,unknown,"missing features",有退款,52.88
+A-d792a6,C-3e764b,2023-09-11,2023-01-23,231,稳定期,流失前存在非试用订阅记录,Enterprise,annual,DevTools,competitor,"too expensive",无退款,0
+A-6e7827,C-d0f6d8,2023-09-19,2023-03-26,177,成长期,流失前存在非试用订阅记录,Basic,annual,DevTools,support,"switched to competitor",无退款,0
+A-993085,C-c1bc7e,2023-09-20,2023-06-01,111,成长期,流失前存在非试用订阅记录,Basic,annual,HealthTech,features,,无退款,0
+A-c1dfe1,C-6a6ed3,2023-09-21,2023-08-07,45,磨合期,流失前无订阅记录,Pro,无流失前订阅,DevTools,pricing,"missing features",无退款,0
+A-1e1b80,C-d28d0e,2023-10-04,2023-09-12,22,磨合期,流失前无订阅记录,Enterprise,无流失前订阅,FinTech,competitor,"missing features",无退款,0
+A-bad8c1,C-a77cbf,2023-10-04,2023-03-01,217,稳定期,流失前存在非试用订阅记录,Basic,monthly,FinTech,unknown,"too expensive",无退款,0
+A-e1462e,C-e73b7f,2023-10-05,2023-03-12,207,稳定期,流失前存在非试用订阅记录,Basic,annual,FinTech,support,"too expensive",无退款,0
+A-ae052e,C-462222,2023-10-07,2023-09-11,26,磨合期,流失前无订阅记录,Basic,无流失前订阅,FinTech,support,"too expensive",无退款,0
+A-aa9511,C-e601dc,2023-10-17,2023-10-10,7,磨合期,流失前存在非试用订阅记录,Pro,monthly,DevTools,competitor,,无退款,0
+A-f1f639,C-d3e2ab,2023-10-18,2023-02-26,234,稳定期,流失前存在非试用订阅记录,Basic,monthly,EdTech,competitor,"missing features",无退款,0
+A-80eeb6,C-c4e7a7,2023-10-19,2023-05-09,163,成长期,流失前存在非试用订阅记录,Enterprise,monthly,Cybersecurity,features,"missing features",无退款,0
+A-337bc1,C-178070,2023-10-21,2023-07-19,94,成长期,流失前存在非试用订阅记录,Pro,monthly,Cybersecurity,support,"too expensive",无退款,0
+A-af0cd2,C-481838,2023-10-26,2023-01-03,296,稳定期,流失前存在非试用订阅记录,Enterprise,annual,Cybersecurity,unknown,"switched to competitor",无退款,0
+A-1e50e0,C-accb39,2023-11-01,2023-02-21,253,稳定期,流失前存在非试用订阅记录,Pro,annual,Cybersecurity,budget,"switched to competitor",有退款,54.94
+A-151c9a,C-b6549a,2023-11-04,2023-01-27,281,稳定期,流失前存在非试用订阅记录,Enterprise,monthly,FinTech,support,"missing features",有退款,35.6
+A-6f50ae,C-6ac144,2023-11-06,2023-09-21,46,磨合期,流失前无订阅记录,Pro,无流失前订阅,FinTech,unknown,"missing features",无退款,0
+A-7641d3,C-3c8ea9,2023-11-10,2023-02-16,267,稳定期,流失前存在非试用订阅记录,Pro,monthly,EdTech,support,"missing features",有退款,35.05
+A-4e0e85,C-c93006,2023-11-16,2023-09-08,69,磨合期,流失前无订阅记录,Enterprise,无流失前订阅,DevTools,competitor,"too expensive",无退款,0
+A-13466a,C-4d517f,2023-11-18,2023-10-22,27,磨合期,流失前无订阅记录,Basic,无流失前订阅,DevTools,support,"switched to competitor",无退款,0
+A-9208f0,C-2698c2,2023-11-18,2023-05-11,191,稳定期,流失前存在非试用订阅记录,Pro,monthly,EdTech,features,"switched to competitor",无退款,0
+A-0dbdc6,C-aad0f7,2023-11-26,2023-02-12,287,稳定期,流失前存在非试用订阅记录,Pro,monthly,Cybersecurity,support,"missing features",无退款,0
+A-a865bd,C-e42d29,2023-11-26,2023-09-19,68,磨合期,流失前无订阅记录,Pro,无流失前订阅,Cybersecurity,unknown,"missing features",无退款,0
+A-089363,C-cb924b,2023-11-27,2023-05-06,205,稳定期,流失前存在非试用订阅记录,Basic,monthly,FinTech,pricing,"switched to competitor",无退款,0
+A-180abf,C-e582ea,2023-12-04,2023-08-14,112,成长期,流失前存在非试用订阅记录,Pro,annual,DevTools,support,,无退款,0
+A-40a557,C-9776b7,2023-12-08,2023-12-03,5,磨合期,流失前无订阅记录,Pro,无流失前订阅,Cybersecurity,budget,"switched to competitor",无退款,0
+A-cdf020,C-b38b8a,2023-12-08,2023-08-16,114,成长期,流失前存在非试用订阅记录,Pro,monthly,DevTools,budget,"too expensive",有退款,105.26
+A-313be3,C-88877a,2023-12-09,2023-11-15,24,磨合期,流失前仅存在试用记录,Enterprise,annual,EdTech,competitor,,无退款,0
+A-51ec1b,C-76d762,2023-12-09,2023-11-08,31,磨合期,流失前无订阅记录,Enterprise,无流失前订阅,DevTools,unknown,"too expensive",无退款,0
+A-ff3c73,C-4c2a9f,2023-12-09,2023-01-26,317,稳定期,流失前存在非试用订阅记录,Pro,annual,HealthTech,competitor,"missing features",无退款,0
+A-bece89,C-5cfad3,2023-12-16,2023-12-01,15,磨合期,流失前无订阅记录,Pro,无流失前订阅,Cybersecurity,budget,"missing features",有退款,56.15
+A-832ec2,C-234aa7,2023-12-19,2023-11-19,30,磨合期,流失前无订阅记录,Enterprise,无流失前订阅,FinTech,unknown,"too expensive",无退款,0
+A-2edab2,C-1f5828,2023-12-21,2023-11-17,34,磨合期,流失前存在非试用订阅记录,Enterprise,monthly,HealthTech,unknown,"switched to competitor",有退款,168.73
+A-fa3095,C-8cce4c,2023-12-23,2023-09-03,111,成长期,流失前存在非试用订阅记录,Basic,annual,FinTech,support,"missing features",无退款,0
+A-3b37d9,C-d39666,2023-12-26,2023-01-27,333,稳定期,流失前存在非试用订阅记录,Enterprise,monthly,FinTech,budget,,无退款,0
+A-9b9fe9,C-8e5c25,2023-12-27,2023-09-28,90,成长期,流失前存在非试用订阅记录,Basic,monthly,EdTech,features,"too expensive",有退款,27.92
+A-e3bd71,C-b3431e,2023-12-30,2023-03-25,280,稳定期,流失前存在非试用订阅记录,Basic,annual,Cybersecurity,support,"switched to competitor",无退款,0
