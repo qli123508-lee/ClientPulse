@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClientPulse - Risk Monitoring Dashboard (优化终版)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #EEF2F6;
+      font-family: 'Albert Sans', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 24px;
+      color: #141C26;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      width: 1440px;
+      min-height: 960px;
+      background: #F6F8FA;
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(20, 28, 38, 0.08);
+      overflow: hidden;
+      display: flex;
+      border: 1px solid #E5E9EE;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      flex-shrink: 0;
+      background: #FFFFFF;
+      border-right: 1px solid #E5E9EE;
+      padding: 28px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      background: #1F61F0;
+      border-radius: 50%;
+    }
+
+    .brand-name {
+      font-size: 20px;
+      font-weight: 700;
+      color: #141C26;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #667385;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background: #F6F8FA;
+    }
+
+    .nav-item.active {
+      background: #EDF2FF;
+      color: #1F61F0;
+      font-weight: 600;
+    }
+
+    .nav-badge {
+      padding: 2px 7px;
+      background: #E8EDF2;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #667385;
+    }
+
+    .user-profile {
+      padding-top: 16px;
+      border-top: 1px solid #F0F2F5;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 18px;
+      background: #EDF2FF;
+      color: #1F61F0;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .user-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .user-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #141C26;
+    }
+
+    .user-email {
+      font-size: 11px;
+      color: #99A6B8;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      background: #FFFFFF;
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-titles {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .page-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #141C26;
+      letter-spacing: -0.01em;
+    }
+
+    .page-subtitle {
+      font-size: 13px;
+      color: #667385;
+    }
+
+    .snapshot-pill {
+      padding: 6px 12px;
+      background: #F1F5F9;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #64748B;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .kpi-card {
+      padding: 16px 18px;
+      background: #FFFFFF;
+      border: 1px solid #E5E9EE;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: #667385;
+    }
+
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: #141C26;
+      line-height: 1.2;
+    }
+
+    .kpi-value.danger { color: #EB4040; }
+    .kpi-value.warning { color: #F2941A; font-size: 24px; line-height: 33.6px; }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: #99A6B8;
+    }
+
+    .kpi-sub.italic {
+      font-style: italic;
+    }
+
+    /* Middle Analytics Section (50% / 50% equal width & equal height) */
+    .mid-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: #FFFFFF;
+      border: 1px solid #E5E9EE;
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #141C26;
+    }
+
+    .pill-neutral {
+      padding: 3px 8px;
+      background: #E8EDF2;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      color: #667385;
+    }
+
+    .pill-blue {
+      padding: 3px 8px;
+      background: #EDF2FF;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      color: #1F61F0;
+    }
+
+    /* Rules Hit Distribution */
+    .rule-group-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #64748B;
+      text-transform: uppercase;
+      margin-bottom: -4px;
+    }
+
+    .rule-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .rule-item.disabled {
+      opacity: 0.65;
+    }
+
+    .rule-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .rule-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rule-name {
+      font-size: 12px;
+      font-weight: 500;
+      color: #141C26;
+    }
+
+    .status-tag {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .status-tag.active {
+      background: #E8F7F0;
+      color: #1AA666;
+    }
+
+    .status-tag.inactive {
+      background: #F1F5F9;
+      color: #64748B;
+    }
+
+    .rule-count {
+      font-size: 12px;
+      font-weight: 700;
+      color: #141C26;
+      white-space: nowrap;
+    }
+
+    .track {
+      width: 100%;
+      height: 7px;
+      background: #E8EDF2;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      border-radius: 4px;
+    }
+
+    .fill.amber { background: #F2941A; }
+    .fill.light-yellow { background: #FACC15; }
+    .fill.blue { background: #1F61F0; }
+    .fill.red { background: #EB4040; }
+
+    .rule-note {
+      font-size: 10px;
+      color: #99A6B8;
+    }
+
+    .rule-note.blue {
+      color: #1F61F0;
+    }
+
+    .rule-divider {
+      height: 1px;
+      background: #F0F2F5;
+      margin: 2px 0;
+    }
+
+    /* Tenure Distribution */
+    .tenure-list {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 12px;
+      padding-top: 4px;
+    }
+
+    .tenure-row {
+      display: grid;
+      grid-template-columns: 120px 48px 60px 1fr;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px dashed #F1F5F9;
+    }
+
+    .tenure-row:last-child {
+      border-bottom: none;
+    }
+
+    .t-range {
+      font-size: 12px;
+      font-weight: 500;
+      color: #141C26;
+    }
+
+    .t-count {
+      font-size: 11px;
+      color: #99A6B8;
+    }
+
+    .t-rate {
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .t-level {
+      font-size: 11px;
+    }
+
+    .c-danger { color: #EB4040; }
+    .c-muted { color: #667385; }
+    .c-success { color: #1AA666; }
+
+    .tenure-footer {
+      margin-top: auto;
+      padding: 10px 12px;
+      background: #F8FAFC;
+      border-radius: 8px;
+      font-size: 11px;
+      color: #64748B;
+      line-height: 1.5;
+    }
+
+    /* Bottom Table */
+    .table-header-link {
+      font-size: 12px;
+      font-weight: 500;
+      color: #1F61F0;
+      cursor: pointer;
+    }
+
+    .table-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .t-head {
+      display: grid;
+      grid-template-columns: 110px 210px 220px 100px 120px 1fr;
+      align-items: center;
+      padding: 8px 12px;
+      background: #E8EDF2;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #667385;
+    }
+
+    .t-row {
+      display: grid;
+      grid-template-columns: 110px 210px 220px 100px 120px 1fr;
+      align-items: center;
+      padding: 12px 12px;
+      border-bottom: 1px solid #F0F2F5;
+      font-size: 12px;
+    }
+
+    .t-row:last-child {
+      border-bottom: none;
+    }
+
+    .case-id {
+      font-weight: 700;
+      color: #1F61F0;
+    }
+
+    .account-name {
+      font-weight: 500;
+      color: #141C26;
+    }
+
+    .mono {
+      font-family: 'Roboto Mono', monospace;
+    }
+
+    .rule-code {
+      font-size: 11px;
+      color: #667385;
+      font-family: 'Roboto Mono', monospace;
+    }
+
+    .risk-text {
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .sla-text {
+      font-size: 11px;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .action-link, .table-header-link { text-decoration: none; }
+
+    .action-link {
+      font-size: 11px;
+      font-weight: 600;
+      color: #1F61F0;
+      text-align: right;
+      cursor: pointer;
+    }
+
+    .t-head .center { text-align: center; }
+    .t-head .right { text-align: right; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-dot"></div>
+        <div class="brand-name">ClientPulse</div>
+      </div>
+
+      <nav class="nav-menu">
+        <div class="nav-item active">
+          <span>Dashboard</span>
+        </div>
+        <a class="nav-item" href="risk_cases.html">
+          <span>Risk Cases</span>
+          <span class="nav-badge">28</span>
+        </a>
+        <div class="nav-item">
+          <span>Rules Engine</span>
+        </div>
+        <div class="nav-item">
+          <span>Backtesting Lab</span>
+          <span class="nav-badge">v2</span>
+        </div>
+      </nav>
+
+      <div class="user-profile">
+        <div class="avatar">NL</div>
+        <div class="user-info">
+          <div class="user-name">Nikki Lee</div>
+          <div class="user-email">123456@gmail.com</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="header-row">
+        <div class="header-titles">
+          <h1 class="page-title">Risk Monitoring Dashboard</h1>
+          <p class="page-subtitle">实时监控客户沉默和上手风险，跟踪规则命中与误报情况</p>
+        </div>
+        <div class="snapshot-pill">数据快照 2023-09-30 · 当前时间 2023-10-01 10:00</div>
+      </header>
+
+      <!-- KPI Cards -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">今日新增风险</div>
+          <div class="kpi-value">2</div>
+          <div class="kpi-sub italic">+1 vs 昨日 · 高危 0 / 中危 2</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">待处置累积风险</div>
+          <div class="kpi-value">28</div>
+          <div class="kpi-sub">含 26 个正常 SLA · 2 个临近超时</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">临近超时预警</div>
+          <div class="kpi-value danger">2</div>
+          <div class="kpi-sub">占待处置 7.1% · 剩余处理时间 &lt; 4h</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">误报率</div>
+          <div class="kpi-value warning">待标定 (n=0)</div>
+          <div class="kpi-sub italic">上线后人工复核逐周累积</div>
+        </div>
+      </section>
+
+      <!-- Middle Analytics Section (50% / 50%) -->
+      <section class="mid-grid">
+        <!-- Left: Rules Hit Distribution -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">规则命中分布 (09-30 上线首日 · 存量补建单)</h2>
+            <span class="pill-neutral">共 54 次触发记录</span>
+          </div>
+
+          <div class="rule-group-label">已启用策略规则</div>
+
+          <div class="rule-item">
+            <div class="rule-top">
+              <div class="rule-name-wrap">
+                <span class="rule-name">连续沉默 ≥21天 (RULE_SILENCE_21D)</span>
+                <span class="status-tag active">已回测</span>
+              </div>
+              <span class="rule-count">39 次</span>
+            </div>
+            <div class="track"><div class="fill amber" style="width: 72.2%;"></div></div>
+            <div class="rule-note">任意存续期兜底（已排除新手规则拦截的 1 例重叠账户） · 21天窗口 Lift 1.48×</div>
+          </div>
+
+          <div class="rule-item">
+            <div class="rule-top">
+              <div class="rule-name-wrap">
+                <span class="rule-name">新客上手阻滞 (RULE_ONBOARD_STALL)</span>
+                <span class="status-tag active">已回测</span>
+              </div>
+              <span class="rule-count">13 次</span>
+            </div>
+            <div class="track"><div class="fill light-yellow" style="width: 24.1%;"></div></div>
+            <div class="rule-note">存续 ≤ 30 天且距上次使用 ≥ 5 天 · 窗口短 (24h SLA 轻干预) · 全样本 Lift 1.73× (30d) / 1.48× (90d)</div>
+          </div>
+
+          <div class="rule-item">
+            <div class="rule-top">
+              <div class="rule-name-wrap">
+                <span class="rule-name">客服工单升级 (RULE_ESCALATION)</span>
+                <span class="status-tag active">已回测</span>
+              </div>
+              <span class="rule-count">2 次</span>
+            </div>
+            <div class="track"><div class="fill red" style="width: 3.7%;"></div></div>
+            <div class="rule-note">高危直接触发 · 风险高，24h SLA 紧急介入</div>
+          </div>
+
+          <div class="rule-divider"></div>
+          <div class="rule-group-label">未启用 / 仅展示规则</div>
+
+          <div class="rule-item disabled">
+            <div class="rule-top">
+              <div class="rule-name-wrap">
+                <span class="rule-name">服务差评 ≤2分 (RULE_SAT_LOW)</span>
+                <span class="status-tag inactive">未触发</span>
+              </div>
+              <span class="rule-count">0 次</span>
+            </div>
+            <div class="track"></div>
+            <div class="rule-note">仅作服务质量监测 · 近 30 天无低分记录</div>
+          </div>
+
+          <div class="rule-item disabled">
+            <div class="rule-top">
+              <div class="rule-name-wrap">
+                <span class="rule-name">关闭自动续费 (RULE_NO_RENEW)</span>
+                <span class="status-tag inactive">不计分</span>
+              </div>
+              <span class="rule-count">0 次</span>
+            </div>
+            <div class="track"></div>
+            <div class="rule-note blue">因 B2B 采购流程反向干扰，已降级为仅展示，不参与评分</div>
+          </div>
+
+          <div class="tenure-footer">
+            <strong>调度与去重机制：</strong>每日凌晨 02:00 全量重算；触发建单后开启 7 天冷却期，冷却期内同一账户不重复建单。
+          </div>
+        </div>
+
+        <!-- Right: Tenure Risk Distribution -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">存续期风险特征 (U型分布)</h2>
+            <span class="pill-blue">历史基准 2023 panel</span>
+          </div>
+
+          <div class="tenure-list">
+            <div class="tenure-row">
+              <span class="t-range">0–30 天</span>
+              <span class="t-count">36个</span>
+              <span class="t-rate c-danger">25.0%</span>
+              <span class="t-level c-danger">高风险阶段 · 适用上手阻滞规则</span>
+            </div>
+            <div class="tenure-row">
+              <span class="t-range">30–60 天</span>
+              <span class="t-count">40个</span>
+              <span class="t-rate c-muted">12.5%</span>
+              <span class="t-level c-muted">中低风险阶段</span>
+            </div>
+            <div class="tenure-row">
+              <span class="t-range">60–90 天</span>
+              <span class="t-count">27个</span>
+              <span class="t-rate c-success">7.4%</span>
+              <span class="t-level c-success">最低点 (最稳定)</span>
+            </div>
+            <div class="tenure-row">
+              <span class="t-range">90–180 天</span>
+              <span class="t-count">97个</span>
+              <span class="t-rate c-muted">11.3%</span>
+              <span class="t-level c-muted">中低风险阶段</span>
+            </div>
+            <div class="tenure-row">
+              <span class="t-range">180 天以上</span>
+              <span class="t-count">48个</span>
+              <span class="t-rate c-danger">22.9%</span>
+              <span class="t-level c-danger">高风险阶段 · 适用续约沉默预警</span>
+            </div>
+          </div>
+
+          <div class="tenure-footer">
+            <strong>策略协同说明：</strong>全样本 n=248 呈显著 U 型分布。0–30 天优先适用上手阻滞规则（存续 ≤30 天且距离上次使用 ≥5 天），21 天连续沉默规则面向任意存续期兜底生效。此处按存续天数细分为 5 段；案例页的磨合期 / 成长期 / 稳定期沿用数据口径（&lt;90 / 90–180 / &gt;180 天）。
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Urgent Cases Table (Sorted ascending by remaining hours, all < 4h) -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">临近超时风险快览 (&lt; 4h)</h2>
+          <a class="table-header-link" href="risk_cases.html">查看全部 2 个临近超时 / 28 个待办 →</a>
+        </div>
+
+        <div class="table-wrap">
+          <div class="t-head">
+            <span>风险编号</span>
+            <span>客户名称 / 存续期 (触发时)</span>
+            <span>触发规则</span>
+            <span>风险等级</span>
+            <span class="center">SLA 倒计时</span>
+            <span class="right">快捷操作</span>
+          </div>
+
+          <div class="t-row">
+            <span class="case-id">#RC-0901</span>
+            <span class="account-name"><span class="mono">A-558c72</span> (FinTech · 121d)</span>
+            <span class="rule-code">RULE_ESCALATION</span>
+            <span class="risk-text c-danger">高风险</span>
+            <span class="sla-text c-danger">剩余 1.5h</span>
+            <a class="action-link" href="risk_cases.html">查看详情</a>
+          </div>
+
+          <div class="t-row">
+            <span class="case-id">#RC-0918</span>
+            <span class="account-name"><span class="mono">A-ac14bb</span> (FinTech · 22d)</span>
+            <span class="rule-code">RULE_ONBOARD_STALL</span>
+            <span class="risk-text" style="color: #EAB308;">中风险</span>
+            <span class="sla-text c-danger">剩余 2.4h</span>
+            <a class="action-link" href="risk_cases.html">查看详情</a>
+          </div>
+        </div>
+
+        <div class="tenure-footer" style="margin-top: 2px;">
+          <strong>数据边界声明：</strong>规则命中分布与存续期特征均取自 248 行真实回测面板（2023-09-30 快照，n=248）；运营侧队列总量、今日新增与 SLA 倒计时为原型演示模拟数据，快览案例均为回测面板中的真实账户。规则于 2023-09-30 上线并为存量账户统一补建单，处理时限从派单时开始计算；建单后进入待派队列，按风险等级依次派单，当日未派完的顺延至次日 08:00。
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
