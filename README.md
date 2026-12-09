@@ -4,6 +4,8 @@
 
 **项目边界**：这是 SaaS 客户流失风险，不是信贷或反欺诈场景；数据为公开教学用的合成数据集（RavenStack）。
 
+**在线演示**：[处置工作台原型（GitHub Pages）](https://qli123508-lee.github.io/ClientPulse/dashboard/)
+
 ---
 
 ## 主要结论
@@ -31,7 +33,9 @@
 
 ![Risk Cases](images/risk_cases.png)
 
-本地查看：下载仓库后，用浏览器打开 [`dashboard/index.html`](dashboard/index.html)，两页可以互相跳转。
+**在线查看**：[打开处置工作台原型](https://qli123508-lee.github.io/ClientPulse/dashboard/)（GitHub Pages，两页可以互相跳转）。
+
+本地查看：下载仓库后，用浏览器打开 [`dashboard/index.html`](dashboard/index.html)。
 
 ---
 
@@ -123,7 +127,7 @@ ClientPulse/
 
 ## 工具
 
-MySQL 8（CTE 分析与口径注释）· CSV 结果输出 · HTML / CSS / JavaScript（工作台原型）
+MySQL 8（CTE 分析与口径注释）· Python 3（回测与校验，仅标准库）· CSV 结果输出 · HTML / CSS / JavaScript（工作台原型）
 
 ## 数据说明
 
